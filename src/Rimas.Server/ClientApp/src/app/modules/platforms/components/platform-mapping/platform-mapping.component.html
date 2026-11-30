@@ -1,0 +1,83 @@
+<h1 class="pt-2 pb-2">{{ title }}</h1>
+
+<div id="exception-message" style="color: red;">
+  {{exception}}
+</div>
+
+<form method="post" [formGroup]="form" novalidate>
+
+  <input type="hidden" id="id" formControlName="id">
+  <input type="hidden" id="sysCreatedBy" formControlName="sysCreatedBy">
+  <input type="hidden" id="sysCreatedOn" formControlName="sysCreatedOn">
+  <input type="hidden" id="sysLastEditedBy" formControlName="sysLastEditedBy">
+  <input type="hidden" id="sysLastEditedOn" formControlName="sysLastEditedOn">
+
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">{{ title }}</h5>
+      <div class="card-text">
+
+        <div class="row mb-3">
+          <label for="platformValue" class="col-md-2 col-form-label">Platform Value</label>
+          <div class="col-md-10">
+            <input type="text" placeholder="Platform Value" class="form-control" id="platformValue" formControlName="platformValue" title="platformValue">
+            <div *ngIf="submitted && form.controls['platformValue'].errors">
+              <div *ngIf="((form.controls['platformValue'].errors?.required || false))">
+                Field is <strong>required</strong>
+              </div>
+              <div *ngIf="((form.controls['platformValue'].errors?.pattern || false) && !(form.controls['name'].errors?.required || false))">
+                Input is invalid
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label for="databaseField" class="col-md-2 col-form-label">Database Field</label>
+          <div class="col-md-10">
+            <input type="text" placeholder="Database Field" class="form-control" id="databaseField" formControlName="databaseField" title="databaseField">
+            <div *ngIf="submitted && form.controls['databaseField'].errors">
+              <div *ngIf="((form.controls['databaseField'].errors?.required || false))">
+                Field is <strong>required</strong>
+              </div>
+              <div *ngIf="((form.controls['databaseField'].errors?.pattern || false) && !(form.controls['databaseField'].errors?.required || false))">
+                Input is invalid
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-12">
+
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="" id="active" formControlName="active">
+              <label class="form-check-label" for="active">
+                Active
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <button id="save" class="btn btn-primary" (click)="onSave();">
+              <i class="fa-duotone fa-floppy-disk"></i> Save
+            </button>
+            &nbsp;
+            <button id="new" class="btn btn-primary" (click)="onNew();">
+              <i class="fa fa-times-circle" aria-hidden="true"></i> New
+            </button>
+            &nbsp;
+            <button id="cancel" class="btn btn-primary" (click)="onCancel();">
+              Back To List
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</form>
+

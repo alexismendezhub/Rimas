@@ -1,0 +1,5 @@
+<app-nav-menu [loggedIn]="loggedIn$" (logoffEvent)="logout()"></app-nav-menu>
+<app-loading [showLoading]="showLoading$"></app-loading>
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,98 @@
+<h1 class="pt-2 pb-2">Upload</h1>
+
+<div [formGroup]="form">
+
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">{{ title }}</h5>
+      <div class="card-text">
+
+        <div class="row mb-3">
+          <label for="platformId" class="col-md-2 col-form-label">Platform</label>
+          <div class="col-md-10">
+            <select id="platformId" class="form-control custom-select" formControlName="platformId" [attr.disabled]="((message == 'Upload success.' ? 'disabled' : null))">
+              <option value="" selected disabled>Select Platform</option>
+              <option *ngFor="let platform of platforms" value="{{platform.value}}">{{platform.text}}</option>
+            </select>
+            <div *ngIf="submitted && form.controls['platformId'].errors">
+              <div *ngIf="((form.controls['platformId'].errors?.required || false))">
+                Field is <strong>required</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label for="year" class="col-md-2 col-form-label">Year</label>
+          <div class="col-md-10">
+            <select id="year" class="form-control custom-select" formControlName="year">
+              <!--[attr.disabled]="((message == 'Upload success.' ? 'disabled' : null))"-->
+              <option value="" selected disabled>Select Year</option>
+              <option *ngFor="let year of years" value="{{year}}">{{year}}</option>
+            </select>
+            <div *ngIf="submitted && form.controls['year'].errors">
+              <div *ngIf="((form.controls['year'].errors?.required || false))">
+                Field is <strong>required</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label for="month" class="col-md-2 col-form-label">Month</label>
+          <div class="col-md-10">
+            <select id="month" class="form-control custom-select" formControlName="month">
+              <!--[attr.disabled]="((message == 'Upload success.' ? 'disabled' : null))"-->
+              <option value="" selected disabled>Select Month</option>
+              <option *ngFor="let month of months" value="{{month.value}}">{{month.text}}</option>
+            </select>
+            <div *ngIf="submitted && form.controls['month'].errors">
+              <div *ngIf="((form.controls['month'].errors?.required || false))">
+                Field is <strong>required</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-12">
+            <input type="file" #file placeholder="Choose file" formControlName="filename" (change)="uploadFile(file.files)" style="display:none;" multiple>
+            <h3><b>File:</b> {{ fileToUpload && fileToUpload.name }}</h3>
+          </div>
+        </div>
+
+        <div class="row mb-3" *ngIf="showEntensionWarning">
+          <div class="col-md-12">
+            <span class="red">Invalid File Entension, only CSV files are allowed.</span>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <button type="button" class="btn btn-success" (click)="file.click()" [disabled]="(((!form.controls['platformId'].value || form.controls['platformId'].value == '') && !fileToUpload))">Upload File</button>
+          </div>
+          <div class="col-md-8">
+            <span class="upload" *ngIf="progress > 0">
+              {{progress}}%
+            </span>
+            <span class="upload" *ngIf="message">
+              {{message}}
+            </span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <button type="button" class="btn btn-secondary" (click)="startOver()" [disabled]="(message != 'Upload success.')">Start Over</button>
+            &nbsp;
+            <button type="button" class="btn btn-primary" (click)="goToMappings()" [disabled]="(message != 'Upload success.')">Next</button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+

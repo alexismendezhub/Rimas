@@ -1,0 +1,103 @@
+<div class="row">
+  <div class="col-md-12">
+    <h1 class="pt-2 pb-2"><i class="far fa-user"></i> {{title}}</h1>
+    <form role="form" class="form-vertical" [formGroup]="userForm">
+
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ title }}</h5>
+          <div class="card-text">
+
+            <input type="hidden" formControlName="id">
+            <div *ngIf="(hasWarnings)">
+              <div class="alert alert-danger" role="alert">
+                <h4 class="alert-heading">{{warningTitle}}</h4>
+                <ul>
+                  <li *ngFor="let w of userWarnings | async">{{w}}</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label for="firstName" class="col-md-2 col-form-label">First Name</label>
+              <div class="col-md-10">
+                <input type="text" class="form-control" id="firstName" placeholder="Enter First Name" formControlName="givenName" required maxlength="50">
+                <div *ngIf="submitted && f.givenName.errors" style="color:red">
+                  <small *ngIf="f.givenName.errors.required">First Name is required</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label for="lastName" class="col-md-2 col-form-label">Last Name</label>
+              <div class="col-md-10">
+                <input type="text" class="form-control" id="lastName" placeholder="Enter Last Name" formControlName="familyName" required maxlength="50">
+                <div *ngIf="submitted && f.familyName.errors" style="color:red">
+                  <small *ngIf="f.familyName.errors.required">Last Name is required</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label for="email" class="col-md-2 col-form-label">Email address</label>
+              <div class="col-md-10">
+                <input type="email" class="form-control" id="email" placeholder="Enter Email" formControlName="email" required maxlength="150">
+                <div *ngIf="submitted && f.email.errors" style="color:red">
+                  <small *ngIf="f.email.errors.required">Email is required</small>
+                  <small *ngIf="f.email.errors.email">Email must be a valid email address</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="isUser" formControlName="isUser" (change)="enableAdmin()">
+                  <label class="form-check-label" for="isUser">User</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="isAdmin" formControlName="isAdmin">
+                  <label class="form-check-label" for="isAdmin">Administrator</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-12">
+
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" id="active" formControlName="active">
+                  <label class="form-check-label" for="active">
+                    Active
+                  </label>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <button type="button" class="btn btn-primary" (click)="saveUser()">Save</button>
+                &nbsp;
+                <button type="button" class="btn btn-primary" (click)="newUser()">New</button>
+                &nbsp;
+                <button type="button" class="btn btn-primary" (click)="resetPassword()">Reset Password</button>
+                &nbsp;
+                <button type="button" class="btn btn-primary" (click)="cancel()">Back to List</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

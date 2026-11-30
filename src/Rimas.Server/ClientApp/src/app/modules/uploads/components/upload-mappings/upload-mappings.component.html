@@ -1,0 +1,77 @@
+<div class="row mb-3">
+  <div class="col-md-12">
+    <h1>{{ title }}</h1>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">{{ title }}</h5>
+    <div class="card-text">
+
+      <div class="row mb-3">
+        <div class="col-md-12">
+
+          <button (click)="startOver()" class="btn-secondary btn">Start Over</button>
+          &nbsp;
+          <button (click)="processCsv()" class="btn-primary btn">Process File</button>
+
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-12">
+
+          <h3><b>File:</b> {{ details.fileName }}</h3>
+
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-12">
+
+          <table [formGroup]="form" class="container-fluid">
+            <thead>
+              <tr class="row mb-3">
+                <th role="columnheader" class="col-md-2">Source</th>
+                <th role="columnheader" class="col-md-10">Destination</th>
+              </tr>
+            </thead>
+
+            <ng-container formArrayName="uploadMappings">
+              <ng-container *ngFor="let mappingForm of uploadMappings.controls; let i = index">
+
+                <tr [formGroupName]="i" class="row mb-3">
+                  <td class="col-md-2">
+                    {{ getDestination(mappingForm.get("destinationColumnText")) }}
+
+                  </td>
+                  <td class="col-md-10">
+                    <select class="form-control custom-select" formControlName="sourceColumn">
+                      <option value="" selected disabled hidden>Select Value</option>
+                      <option *ngFor="let source of sources" value="{{source.value}}">{{source.text}}</option>
+                    </select>
+
+                  </td>
+                </tr>
+
+              </ng-container>
+            </ng-container>
+          </table>
+
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+
+          <button (click)="startOver()" class="btn-secondary btn">Start Over</button>
+          &nbsp;
+          <button (click)="processCsv()" class="btn-primary btn">Process File</button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

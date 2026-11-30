@@ -1,0 +1,21 @@
+table {
+  width: 100%;
+}
+
+.mat-form-field {
+  font-size: 14px;
+  width: 100%;
+}
+
+td, th {
+  width: 25%;
+}
+
+.mat-table {
+  overflow-x: scroll;
+}
+
+.mat-row,
+.mat-header-row {
+  min-width: 800px;
+}

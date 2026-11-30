@@ -1,0 +1,91 @@
+<div class="row">
+  <div class="col-md-12">
+    <h1>{{ title }}</h1>
+    <form role="form" class="form-vertical" [formGroup]="userForm">
+
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ title }}</h5>
+          <div class="card-text">
+
+            <input type="hidden" formControlName="id">
+            <div *ngIf="(hasWarnings)">
+              <div class="alert alert-danger" role="alert">
+                <h4 class="alert-heading">{{warningTitle}}</h4>
+                <ul>
+                  <li *ngFor="let w of userWarnings | async">{{w}}</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label for="firstName" class="col-md-2 col-form-label">First Name</label>
+              <div class="col-md-10">
+                <input type="text" class="form-control" id="firstName" placeholder="Enter First Name" formControlName="givenName" required maxlength="50">
+                <div *ngIf="submitted && f.givenName.errors" style="color:red">
+                  <small *ngIf="f.givenName.errors.required">First Name is required</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label for="lastName" class="col-md-2 col-form-label">Last Name</label>
+              <div class="col-md-10">
+                <input type="text" class="form-control" id="lastName" placeholder="Enter Last Name" formControlName="familyName" required maxlength="50">
+                <div *ngIf="submitted && f.familyName.errors" style="color:red">
+                  <small *ngIf="f.familyName.errors.required">Last Name is required</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label for="email" class="col-md-2 col-form-label">Email address</label>
+              <div class="col-md-10">
+                <input type="email" class="form-control" id="email" placeholder="Enter Email" formControlName="email" required maxlength="150">
+                <div *ngIf="submitted && f.email.errors" style="color:red">
+                  <small *ngIf="f.email.errors.required">Email is required</small>
+                  <small *ngIf="f.email.errors.email">Email must be a valid email address</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label for="password" class="col-md-2 col-form-label">Password</label>
+              <div class="col-md-10">
+                <input type="password" class="form-control" id="password" placeholder="Enter Password" formControlName="password" maxlength="150">
+                <div *ngIf="submitted && f.password.errors" style="color:red">
+                  <small *ngIf="f.password.errors.required">Password is required</small>
+                  <small *ngIf="f.password.errors.minlength">Password must be at least 6 characters</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label for="confirmPassword" class="col-md-2 col-form-label">Confirm Password</label>
+              <div class="col-md-10">
+                <input type="password" class="form-control" id="confirmPassword" placeholder="Enter Confirm Password" formControlName="confirmPassword" maxlength="150">
+                <div *ngIf="submitted && f.confirmPassword.errors" style="color:red">
+                  <small *ngIf="f.confirmPassword.errors.required">Confirm Password is required</small>
+                  <small *ngIf="f.confirmPassword.errors.minlength">Password must be at least 6 characters</small>
+                  <small *ngIf="f.confirmPassword.errors.matching">Password and confirm not match</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-10">
+                <button type="button" class="btn btn-primary" (click)="saveUser()">Save</button>
+                &nbsp;
+                <button type="button" class="btn btn-primary" (click)="cancel()">Cancel</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
